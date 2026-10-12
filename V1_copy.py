@@ -1,11 +1,10 @@
 import os 
 
-from langchain_core.prompts import ChatGroq
+from langchain_groq import ChatGroq
 
 
-api_key = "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"
-
-os.environ("GROQ_API_KET") = api_key
+if not os.environ.get("GROQ_API_KEY"):
+    raise SystemExit("Configure GROQ_API_KEY antes de executar.")
 
 chat = ChatGroq(model="llama-3.3-70b-versatile")
 
@@ -19,5 +18,3 @@ print(f"Olá {nome}! Digite 'sair' para encerrar.")
 historico = []
 
 historico
-
-
